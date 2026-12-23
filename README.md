@@ -1,284 +1,384 @@
-# Lexora AI – RAG-Powered Legal Research Assistant
+# JurisIQ – RAG-Powered Legal Research Assistant
 
-**Live Demo:** [lexora-ai-sandy.vercel.app](https://lexora-ai-sandy.vercel.app/)
+**Live Demo:** [JurisIQ](https://lexora-ai-sandy.vercel.app/)
 
-Citation grounded research over a corpus of Indian statutes and judgments.
+An AI-powered legal research platform that helps users explore Indian statutes and court judgments through context-aware search and citation-backed answers.
 
-Ask a question and Lexora AI searches 19,144 passages drawn from 1,411 documents,
-answers only from what it found, and tags every claim with the paragraph behind
-it. Each tag is checked against the passage it names before the answer is
-rendered, so a citation the model invented shows up as unverified in the
-interface rather than passing as fact. When the corpus does not hold the answer,
-the app says so instead of filling the gap from memory.
+JurisIQ combines hybrid information retrieval with large language models to search a knowledge base containing **19,144 passages from 1,411 legal documents**. Each generated answer is linked to its supporting paragraphs, and citations are independently validated against retrieved content before being displayed.
 
-Originally built for the ILTN Vibeathon by Shubhro Dev. Rebranded and maintained as
-**Lexora AI – RAG-Powered Legal Research Assistant** (`lexora-ai`).
+The system is designed to prioritize reliable information. If the available legal sources do not support an answer, it communicates that limitation instead of generating unsupported conclusions.
 
 ---
 
 ## Demo
 
-![Demo highlights](docs/demo/lexora-ai-preview.gif)
+![JurisIQ Demo](docs/demo/lexora-ai-preview.gif)
 
-Highlights from the **Lexora AI** walkthrough, looping. Shows the Research
-interface, hybrid Search inspector, Constitution filter, Settings drawer, light
-and dark theme switching, and live retrieval results.
+Explore the interface, including:
+- AI-powered legal research.
+- Hybrid search and retrieval inspection.
+- Constitution and document filters.
+- Citation-backed responses.
+- Light and dark themes.
+- Customizable AI provider settings.
 
-**Full recording, 53s:**
-[lexora-ai-demo.mp4](docs/demo/lexora-ai-demo.mp4) (10.4 MB)
-
-> GitHub cannot play a committed mp4 inline, so that link downloads the file
-> rather than streaming it. The GIF above is the inline preview.
-
----
-
-## Two branches
-
-| Branch | What is on it |
-| --- | --- |
-| **`main`** | This version. FastAPI, a no build front end, bring your own key, deployable free on Render. |
-| **`streamlit`** | The original Streamlit application, preserved unchanged in the upstream repository at commit [`ccbdcd7f`](https://github.com/spearb0lt/Legal-RAG/tree/streamlit). |
-
-The Streamlit version still runs. It was rebuilt rather than patched because
-Streamlit re-runs the whole script on every interaction, which fights against a
-multi step legal workflow, and because a Streamlit deployment cannot accept a
-visitor's own API key per request.
+**Full Demo Video:** [Watch the walkthrough](docs/demo/lexora-ai-demo.mp4)
 
 ---
 
-## What it does
+## Key Features
 
-**Research.** A question goes through a router that rewrites it for retrieval,
-then hybrid search over dense vectors and BM25, then synthesis constrained to
-the retrieved passages. Every `[S#]` tag in the answer is clickable and scrolls
-to the exact paragraph, with the quoted span highlighted inside it.
+### 1. Intelligent Legal Research
+- Converts user questions into retrieval-friendly queries.
+- Combines semantic vector search with BM25 keyword retrieval.
+- Generates responses using relevant legal passages.
+- Provides clickable citations that navigate directly to supporting paragraphs.
+- Highlights relevant quoted text within the source.
 
-**Outcomes.** Describe a matter and Lexora AI finds the closest cases in a labelled
-corpus of Indian decisions, reports how each was actually decided, and explains
-what separates the two groups. It reports a pattern in past cases. It does not
-predict a result, and the interface says so on every report.
+### 2. Case Outcome Analysis
 
-**Your own documents.** Upload a contract, a notice or a judgment. It is chunked
-and embedded in memory for your session, then searched alongside the corpus, so
-an answer can cite your clause and a statute in the same breath. Nothing is
-written to disk.
+Explore historical Indian court decisions by describing a legal matter.
 
-**Search.** Raw retrieval with no model in the loop, showing the dense and
-keyword rank of every hit. Free, needs no key, and answers in about 20 ms.
+The platform:
+- Identifies similar cases from its indexed dataset.
+- Groups decisions according to their recorded outcomes.
+- Highlights similarities and differences between cases.
+- Presents historical patterns without claiming to predict future judicial decisions.
 
----
+### 3. Personal Document Research
 
-## Works with whatever key you have
+Upload your own legal documents, contracts, notices, or judgments.
 
-Five providers are supported: **Groq, Google Gemini, Cloudflare Workers AI,
-OpenAI and Hugging Face**. Retrieval never needs any of them, because the
-embedder runs locally; a key is only needed to have a model write prose over
-the retrieved passages.
+Uploaded files are:
+- Extracted and divided into smaller text segments.
+- Converted into embeddings.
+- Indexed temporarily for the current session.
+- Retrieved alongside the existing legal corpus.
 
-**Cloudflare needs two values, not one.** Its account id is part of the request
-URL rather than a header, so `CLOUDFLARE_API_TOKEN` and
-`CLOUDFLARE_ACCOUNT_ID` are both required and the provider is skipped entirely
-when only one is set. A visitor pasting a `cfut_` token is shown a second field
-for the account id, which travels in `X-Provider-Account` and is validated as
-letters and digits only before it reaches the URL. Its default models are
-`@cf/meta/llama-3.3-70b-instruct-fp8-fast` for fast and
-`@cf/openai/gpt-oss-120b` for deep.
+This allows answers to reference both uploaded documents and existing legal sources. Uploaded content is maintained in memory rather than permanently stored.
 
-**One default changed:** the Gemini deep model was `gemini-2.5-pro`, which now
-returns 404 on a free AI Studio key and made the Deep toggle fail outright. It
-now defaults to `gemini-2.5-flash`, and `GEMINI_DEEP_MODEL` still overrides it.
+### 4. Hybrid Search Explorer
 
-Groq, Gemini, OpenAI and Hugging Face are all reached through one OpenAI
-compatible client. Configure any one of them and the app works. Configure
-several and they become a fallback chain: if the first is rate limited or out of
-credit, the next one answers, and the interface reports which provider actually
-served the request.
+Search the indexed corpus without invoking an LLM.
 
-**With no key at all the app still works.** Embeddings run locally on CPU
-through an ONNX build of MiniLM, so retrieval never depends on an API. With
-nothing configured you get ranked, cited passages and no written prose, and the
-app says plainly that it is in retrieval only mode. Visitors can also paste
-their own key into the settings panel; it is held in their browser, sent with
-their requests, and never stored on the server.
+The search inspector displays:
+- Semantic retrieval rankings.
+- BM25 keyword rankings.
+- Combined retrieval results.
+- Relevant document information.
 
-| Provider | Fast model | Deep model | Get a key |
-|---|---|---|---|
-| Groq | `openai/gpt-oss-20b` | `openai/gpt-oss-120b` | [console.groq.com/keys](https://console.groq.com/keys) |
-| Gemini | `gemini-2.5-flash` | `gemini-2.5-pro` | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
-| OpenAI | `gpt-4o-mini` | `gpt-4o` | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) |
-| Hugging Face | `Llama-3.3-70B-Instruct` | `Qwen2.5-72B-Instruct` | [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) |
-
-Every model name is overridable through an environment variable, so a provider
-retiring a model is a dashboard edit rather than a code change.
+Retrieval works independently of external AI APIs and typically completes in approximately 20 ms.
 
 ---
 
-## Deploy to Render
+## Technology Stack
 
-1. Push this folder to a GitHub repository. The prebuilt index in `data/index`
-   is committed on purpose, about 80 MB across four files, each one under
-   GitHub's 100 MB limit.
-2. In Render, choose **New** then **Blueprint**, and point it at the repository.
-   `render.yaml` describes the service, so nothing needs configuring by hand.
-3. Under **Environment**, add whichever provider keys you have. All are
-   optional. If you add none, the service still deploys and serves retrieval.
-4. Deploy. The first build takes six to eight minutes, mostly downloading the
-   embedding model into the image so that cold starts do not pay for it later.
+| Component | Technology |
+|---|---|
+| Backend | Python, FastAPI |
+| Frontend | HTML, CSS, JavaScript |
+| Vector Search | NumPy |
+| Keyword Search | BM25, SciPy |
+| Database | SQLite |
+| Embeddings | MiniLM, ONNX Runtime |
+| AI Integration | OpenAI-compatible API clients |
+| Deployment | Render, Docker |
+| Testing | Python, automated smoke tests |
 
-Health checks hit `/api/health`. The free plan sleeps after fifteen minutes of
-inactivity, so the first request after a nap takes about thirty seconds while
-the container wakes. Judges hitting a cold link is the one rough edge of the
-free tier; a paid instance removes it.
+## Supported AI Providers
 
-### Why it fits in 512 MB
+JurisIQ supports multiple model providers, allowing users to configure the service according to their available API access.
 
-The original prototype carried a 516 MB ChromaDB directory, which does not fit
-on Render's free plan at all. This version replaces it with three artifacts:
-
-| File | Size | How it is used |
+| Provider | Fast Model | Deep Model |
 |---|---|---|
-| `vectors.npy` | 29 MB | memory mapped, so the OS pages it rather than the process holding it |
-| `chunks.sqlite` | 40 MB | read only, queried for the handful of rows in a result set |
-| `bm25.npz` | 10 MB | BM25 weights precomputed as a sparse matrix |
+| Groq | openai/gpt-oss-20b | openai/gpt-oss-120b |
+| Google Gemini | gemini-2.5-flash | gemini-2.5-pro |
+| OpenAI | gpt-4o-mini | gpt-4o |
+| Cloudflare Workers AI | Llama 3.3 70B | GPT OSS 120B |
+| Hugging Face | Llama 3.3 70B | Qwen 2.5 72B |
 
-A keyword query becomes one sparse column slice and a row sum instead of a scan,
-which is why search returns in about 20 ms. The embedding model is ONNX rather
-than PyTorch, which keeps roughly 800 MB of CUDA and torch wheels out of the
-image.
+Provider credentials are configurable through environment variables. Model identifiers can also be changed without modifying the application logic.
+
+**Important implementation details:**
+- Embeddings are generated locally using ONNX Runtime.
+- External API credentials are not required for retrieval.
+- Multiple configured providers can act as fallbacks.
+- Users can supply their own API credentials through the settings interface.
+- User-provided keys are retained in the browser and passed with requests rather than persisted on the server.
+- Cloudflare integration requires both an API token and account ID.
 
 ---
 
-## Run it locally
+## How the System Works
+
+The research pipeline follows a retrieval-augmented generation architecture.
+
+1. **Query Processing:** The incoming question is analyzed and rewritten to improve retrieval relevance.
+2. **Hybrid Retrieval:** Dense vector similarity and BM25 keyword matching identify relevant passages.
+3. **Result Fusion:** Results from different retrieval methods are combined to produce a ranked set of documents.
+4. **Answer Generation:** The selected AI provider generates a response using the retrieved legal material.
+5. **Citation Validation:** Every citation is checked against the retrieved passages and its quoted text is verified.
+6. **Response Delivery:** The final answer is displayed with clickable source references and verification status.
+
+### Citation Verification
+
+Unlike a conventional RAG pipeline that simply trusts generated citations, JurisIQ performs an additional validation step.
+
+- Each claim references a specific retrieved chunk.
+- The referenced chunk must exist in the actual retrieval results.
+- Quoted text must match the underlying passage.
+- Unsupported references are flagged as unverified.
+
+This helps users distinguish source-supported statements from potentially unreliable model output.
+
+### Reliability and Fallback Handling
+
+The application is designed to remain usable even when individual components encounter errors.
+
+- Without an API key, users can still perform document retrieval.
+- If query routing fails, the original question is used.
+- If answer generation fails, retrieved passages remain accessible.
+- If a provider encounters rate limits, another configured provider can handle the request.
+
+---
+
+## Legal Knowledge Base
+
+The indexed collection contains **19,144 passages across 1,411 documents**.
+
+| Collection | Passages | Description |
+|---|---:|---|
+| Court Judgments | 19,023 | Indian judicial decisions and related legal material |
+| Statutes | 116 | Selected Indian legislation |
+| Constitution | 5 | Selected constitutional provisions |
+| **Total** | **19,144** | |
+
+The collection includes material covering:
+- Indian Penal Code (IPC).
+- Information Technology Act, 2000.
+- Consumer Protection Act, 2019.
+- Selected constitutional articles, including Articles 14, 19, 21 and 32.
+- Landmark decisions such as Kesavananda Bharati, Maneka Gandhi, Vishaka, Shreya Singhal and Puttaswamy.
+
+The judgment collection uses the [IL-TUR dataset](https://huggingface.co/datasets/Exploration-Lab/IL-TUR) (ACL 2024).
+
+**Dataset limitation:** Some bail-related material is available in Hindi. English-language queries may retrieve this subset less effectively, and the application communicates this limitation to users.
+
+---
+
+## Project Architecture
+
+```text
+jurisiq/
+│
+├── app/
+│   ├── main.py
+│
+│   ├── api/
+│   │   ├── routes.py
+│   │   └── schemas.py
+│
+│   ├── core/
+│   │   ├── config.py
+│   │   ├── providers.py
+│   │   ├── store.py
+│   │   ├── embeddings.py
+│   │   ├── pipeline.py
+│   │   ├── documents.py
+│   │   └── prompts.py
+│
+│   └── web/
+│
+├── scripts/
+│   ├── build_index.py
+│   └── smoke_test.py
+│
+├── data/
+│   └── index/
+│
+├── docs/
+│   └── demo/
+│
+├── requirements.txt
+├── Dockerfile
+├── render.yaml
+└── README.md
+```
+
+### Backend Modules
+
+| Module | Responsibility |
+|---|---|
+| main.py | Application initialization and static file serving |
+| routes.py | API endpoints, request handling and rate limiting |
+| schemas.py | API request and response definitions |
+| config.py | Environment and application configuration |
+| providers.py | AI provider integrations |
+| store.py | Vector search, BM25 and result fusion |
+| embeddings.py | Local embedding generation |
+| pipeline.py | Query processing, retrieval and response generation |
+| documents.py | File extraction, chunking and session-based indexing |
+| prompts.py | LLM prompts and response schemas |
+
+The frontend is served directly by FastAPI and does not require a separate compilation process.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10+
+- Git
+- An API key from any supported AI provider (optional)
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Prathamesh09-coder/lexora-ai.git
-cd lexora-ai
-python -m venv .venv && .venv/Scripts/activate      # Windows
-# python3 -m venv .venv && source .venv/bin/activate  # macOS or Linux
+git clone https://github.com/Prathamesh09-coder/jurisiq.git
 
+cd jurisiq
+```
+
+### 2. Create a Virtual Environment
+
+**Windows:**
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+**Linux / macOS:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
-cp .env.example .env                                 # add a key, or do not
+```
+
+### 4. Configure Environment Variables
+
+```bash
+cp .env.example .env
+```
+
+Add the credentials for your preferred provider. API configuration is optional if you only want to use retrieval functionality.
+
+### 5. Start the Application
+
+```bash
 uvicorn app.main:app --reload --port 8000
 ```
 
-Open <http://127.0.0.1:8000>. The first question is slower while the embedding
-model loads, after which queries are fast.
+Open the application:
 
-With Docker:
+http://127.0.0.1:8000
+
+The first query may take longer because the local embedding model needs to initialize.
+
+### Running with Docker
 
 ```bash
-docker build -t lexora-ai .
-docker run -p 8000:8000 -e GROQ_API_KEY=gsk_... lexora-ai
+docker build -t jurisiq .
+
+docker run -p 8000:8000 \
+  -e GROQ_API_KEY=your_api_key \
+  jurisiq
 ```
 
-### Verify it
+---
+
+## Testing
+
+Run the automated smoke test suite:
 
 ```bash
 python scripts/smoke_test.py --base http://127.0.0.1:8000
 ```
 
-Thirty eight checks covering health, retrieval quality, citation verification,
-uploads, outcome analysis, input validation and static assets.
+The suite contains 38 checks covering:
 
-### Rebuild the index
+- API health and availability.
+- Retrieval relevance.
+- Citation validation.
+- Document uploads.
+- Case outcome analysis.
+- Input validation.
+- Static asset delivery.
 
-Only needed if you change the corpus.
+---
+
+## Rebuilding the Search Index
+
+Index rebuilding is necessary only when the underlying legal corpus changes.
 
 ```bash
 python scripts/build_index.py --source ./data/chroma/chroma.sqlite3
-python scripts/build_index.py --reuse-vectors    # metadata only, skips embedding
+```
+
+To reuse existing embeddings and update metadata:
+
+```bash
+python scripts/build_index.py --reuse-vectors
 ```
 
 ---
 
-## How the answer is kept honest
+## Deployment
 
-Retrieval augmented generation usually stops at putting sources in the prompt
-and trusting the output. Three things here go further.
+The application can be deployed using Render and the included `render.yaml` configuration.
 
-**Citations are verified, not assumed.** The model must return the `chunk_id` of
-the passage behind each claim. Each one is checked against the passages actually
-retrieved, and the quote is matched against that passage's text. A citation
-naming a passage that was never retrieved, or quoting words that are not in it,
-is marked unverified and the answer header says how many failed. The interface
-shows `5 of 5 citations verified`, or tells you when it cannot.
+Basic deployment workflow:
 
-**A wrong guess cannot hide a source.** The router suggests document types, but
-that suggestion only nudges ranking. It never filters. This mattered in
-practice: asking whether privacy is a fundamental right reads as a concept
-question, the router restricted retrieval to statutes, and that dropped
-*Puttaswamy*, the judgment that decided it. The model then correctly reported
-that the sources did not answer the question. Making the hint a preference
-instead of a filter moved *Puttaswamy* to the top result. Only a filter you set
-yourself removes anything.
+1. Push the repository to GitHub.
+2. Create a new Blueprint in Render.
+3. Connect the GitHub repository.
+4. Configure the desired AI provider credentials.
+5. Deploy the application.
 
-**Nothing fails closed.** No key gives retrieval only results. A router failure
-falls back to the raw question. A synthesis failure still returns the retrieved
-passages. A provider that is rate limited hands off to the next one. The app is
-never a blank screen.
+The precomputed search index is included in the repository to avoid rebuilding the entire corpus during deployment.
 
----
+### Memory Optimization
 
-## Corpus
+The application uses a lightweight retrieval architecture designed for resource-constrained hosting environments.
 
-19,144 passages across 1,411 documents.
+| Artifact | Approximate Size | Purpose |
+|---|---:|---|
+| vectors.npy | 29 MB | Memory-mapped vector storage |
+| chunks.sqlite | 40 MB | Retrieved document metadata and text |
+| bm25.npz | 10 MB | Precomputed sparse keyword weights |
 
-- **Judgments**, 19,023 passages, from [IL-TUR](https://huggingface.co/datasets/Exploration-Lab/IL-TUR) (ACL 2024), including 9,580 labelled court judgment passages and 739 bail application passages
-- **Statutes**, 116 passages, covering the IPC, the IT Act 2000 and the Consumer Protection Act 2019
-- **Constitution**, 5 passages, Articles 14, 19, 21 and 32
+Additional optimizations include:
+- ONNX-based embedding inference instead of a full PyTorch runtime.
+- Memory-mapped vector access.
+- Sparse matrix operations for keyword retrieval.
+- Precomputed search artifacts.
 
-Landmark judgments include *Kesavananda Bharati*, *Maneka Gandhi*, *Vishaka*,
-*Shreya Singhal* and *Puttaswamy*.
-
-The bail dataset is in Hindi. English descriptions retrieve it less reliably
-than the judgment corpus, and the app warns about this wherever that dataset is
-selected rather than presenting weak results as strong ones.
+These changes help reduce memory consumption while maintaining responsive search performance.
 
 ---
 
-## Layout
+## Known Limitations
 
-```
-app/
-  main.py              ASGI entry point, static mounts, warm up
-  api/routes.py        endpoints, rate limiting, key handling
-  api/schemas.py       request and response models
-  core/config.py       environment configuration
-  core/providers.py    the four providers behind one client
-  core/store.py        memory mapped vectors, sparse BM25, RRF fusion
-  core/embeddings.py   local ONNX embeddings
-  core/pipeline.py     route, retrieve, synthesise, verify
-  core/documents.py    upload extraction, chunking, session store
-  core/prompts.py      prompts and JSON schemas
-  web/                 the interface, no build step
-scripts/
-  build_index.py       ChromaDB to the deployable artifacts
-  smoke_test.py        end to end checks
-data/index/            the prebuilt corpus, committed
-```
-
-There is no build step for the frontend. What ships is what was written.
+- **Not legal advice:** The platform is intended for research and educational purposes. Always verify legal references against authoritative sources.
+- **Limited coverage:** The knowledge base represents a selected portion of Indian legal material, not the complete Indian legal system.
+- **Historical outcome analysis:** Similarity-based case analysis does not predict judicial decisions.
+- **Temporary uploads:** Uploaded documents are maintained in memory for approximately one hour and are lost when the application restarts.
+- **Scanned PDFs:** Documents containing only scanned images require OCR before processing.
+- **Dataset language:** English retrieval may be less effective for portions of the Hindi bail dataset.
 
 ---
 
-## Limits worth stating
+## Acknowledgements
 
-- Research, not legal advice. Verify every citation against the official report.
-- The corpus is a slice of Indian law, not all of it. Coverage outside the
-  indexed statutes and IL-TUR judgments is thin, and the app will tell you when
-  it finds nothing rather than guessing.
-- Outcome analysis is a similarity search over past cases. It is not a
-  prediction, and a court weighs the record in front of it.
-- Uploaded documents live in memory for an hour and are lost on restart. That is
-  deliberate for a public demo.
-- Scanned PDFs need OCR first. Lexora AI reads embedded text, not images.
+This project is an adapted and rebranded implementation based on the open-source [Legal-RAG repository](https://github.com/spearb0lt/Legal-RAG), originally developed by Shubhro Dev for the ILTN Vibeathon.
+
+The current version extends the project with its own JurisIQ branding and deployment configuration. Refer to the upstream repository for original project history and licensing information.
 
 ---
 
-## Attribution
-
-Lexora AI is adapted and rebranded from the original open-source project by
-**Shubhro Dev** (`https://github.com/spearb0lt/Legal-RAG`), built for the ILTN
-Vibeathon. All existing architecture, retrieval corpus, dependencies, and core
-functionality are preserved. No separate license file was included in the
-upstream repository.
+**JurisIQ – Making Indian legal research more accessible, traceable, and efficient.**
