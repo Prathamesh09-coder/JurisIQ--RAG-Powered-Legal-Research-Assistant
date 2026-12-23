@@ -22,7 +22,7 @@ import numpy as np
 
 from . import config
 
-log = logging.getLogger("lexora_ai.embeddings")
+log = logging.getLogger("jurisiq.embeddings")
 
 _model = None
 _load_lock = threading.Lock()

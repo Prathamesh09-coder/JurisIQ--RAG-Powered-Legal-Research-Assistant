@@ -61,7 +61,7 @@ def request(base: str, path: str, *, method: str = "GET", payload=None, headers=
 
 
 def upload(base: str, filename: str, content: bytes):
-    boundary = f"----lexora{uuid.uuid4().hex}"
+    boundary = f"----jurisiq{uuid.uuid4().hex}"
     buf = io.BytesIO()
     buf.write(f"--{boundary}\r\n".encode())
     buf.write(
@@ -123,7 +123,7 @@ def main() -> int:
     args = parser.parse_args()
     base = args.base.rstrip("/")
 
-    print(f"\nLexora AI smoke test against {base}\n")
+    print(f"\nJurisIQ smoke test against {base}\n")
 
     # ---------------------------------------------------------- health
     print("Health and status")

@@ -29,7 +29,7 @@ from .schemas import (
     UploadOut,
 )
 
-log = logging.getLogger("lexora_ai.api")
+log = logging.getLogger("jurisiq.api")
 router = APIRouter(prefix="/api")
 
 

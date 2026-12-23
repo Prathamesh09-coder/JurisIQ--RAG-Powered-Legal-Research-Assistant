@@ -1,4 +1,4 @@
-# Render blueprint for Lexora AI.
+# Render blueprint for JurisIQ.
 #
 # Point Render at this repository and it will pick this file up. Every provider
 # key below is optional: the app boots and serves retrieval with none of them,
@@ -7,7 +7,7 @@
 
 services:
   - type: web
-    name: lexora-ai
+    name: jurisiq
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: free

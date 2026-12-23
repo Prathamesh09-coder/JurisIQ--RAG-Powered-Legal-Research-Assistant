@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-# Lexora AI runs comfortably inside a 512 MB Render instance. Two choices keep it
+# JurisIQ runs comfortably inside a 512 MB Render instance. Two choices keep it
 # there: the embedding model is ONNX rather than PyTorch, and the search index
 # ships as prebuilt files that are memory mapped instead of loaded into a
 # vector database process.
@@ -41,9 +41,9 @@ m=json.loads(pathlib.Path('data/index/manifest.json').read_text());\
 assert m['n_chunks']>0, 'index manifest reports no chunks';\
 print('index baked in:', m['n_chunks'], 'chunks')"
 
-RUN useradd --create-home --uid 10001 lexora \
- && chown -R lexora:lexora /app /opt/models
-USER lexora
+RUN useradd --create-home --uid 10001 jurisiq \
+ && chown -R jurisiq:jurisiq /app /opt/models
+USER jurisiq
 
 ENV PORT=8000
 EXPOSE 8000

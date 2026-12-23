@@ -26,7 +26,7 @@ from . import config, embeddings, prompts, providers
 from .documents import upload_store
 from .store import Scored, get_index
 
-log = logging.getLogger("lexora_ai.pipeline")
+log = logging.getLogger("jurisiq.pipeline")
 
 VALID_INTENTS = {
     "statute_lookup",

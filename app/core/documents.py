@@ -22,7 +22,7 @@ import numpy as np
 from . import config, embeddings
 from .store import Chunk, UploadedDocument
 
-log = logging.getLogger("lexora_ai.documents")
+log = logging.getLogger("jurisiq.documents")
 
 SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}
 

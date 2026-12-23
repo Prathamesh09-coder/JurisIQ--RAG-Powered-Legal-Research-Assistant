@@ -1,5 +1,5 @@
 """
-Lexora AI, the ASGI entry point.
+JurisIQ, the ASGI entry point.
 
 Run locally:
     uvicorn app.main:app --reload
@@ -27,7 +27,7 @@ logging.basicConfig(
     level=os.environ.get("LOG_LEVEL", "INFO").upper(),
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
 )
-log = logging.getLogger("lexora_ai")
+log = logging.getLogger("jurisiq")
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
 
