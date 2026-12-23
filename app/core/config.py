@@ -1,5 +1,5 @@
 """
-Central configuration for Lexora AI.
+Central configuration for JurisIQ.
 
 Everything is read from the environment so the same image runs locally and on
 Render. Nothing here is required. If no provider key is set the app still boots
@@ -49,7 +49,7 @@ def _env_bool(name: str, default: bool) -> bool:
 
 # ---------------------------------------------------------------- app
 
-APP_NAME = _env("APP_NAME", default="Lexora AI") or "Lexora AI"
+APP_NAME = _env("APP_NAME", default="JurisIQ") or "JurisIQ"
 APP_TAGLINE = (
     _env("APP_TAGLINE", default="RAG-Powered Legal Research Assistant")
     or "RAG-Powered Legal Research Assistant"
@@ -113,12 +113,12 @@ PROVIDER_PRIORITY = [
 # ---------------------------------------------------------------- retrieval
 
 INDEX_DIR = Path(
-    _env("LEXORA_INDEX_DIR", default=str(PROJECT_ROOT / "data" / "index"))
+    _env("JURISIQ_INDEX_DIR", default=str(PROJECT_ROOT / "data" / "index"))
     or str(PROJECT_ROOT / "data" / "index")
 )
 
 EMBED_MODEL = _env(
-    "LEXORA_EMBED_MODEL", default="sentence-transformers/all-MiniLM-L6-v2"
+    "JURISIQ_EMBED_MODEL", default="sentence-transformers/all-MiniLM-L6-v2"
 ) or "sentence-transformers/all-MiniLM-L6-v2"
 EMBED_DIM = 384
 

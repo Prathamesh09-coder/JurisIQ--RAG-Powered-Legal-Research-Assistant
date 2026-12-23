@@ -29,7 +29,7 @@ from openai import OpenAI
 
 from . import config
 
-log = logging.getLogger("lexora_ai.providers")
+log = logging.getLogger("jurisiq.providers")
 
 # Provider ids used across the API and the UI
 GROQ = "groq"

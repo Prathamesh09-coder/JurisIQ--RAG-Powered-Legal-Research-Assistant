@@ -235,9 +235,9 @@ The frontend is served directly by FastAPI and does not require a separate compi
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Prathamesh09-coder/jurisiq.git
+git clone https://github.com/Prathamesh09-coder/JurisIQ--RAG-Powered-Legal-Research-Assistant.git
 
-cd jurisiq
+cd JurisIQ--RAG-Powered-Legal-Research-Assistant
 ```
 
 ### 2. Create a Virtual Environment
@@ -371,13 +371,6 @@ These changes help reduce memory consumption while maintaining responsive search
 - **Scanned PDFs:** Documents containing only scanned images require OCR before processing.
 - **Dataset language:** English retrieval may be less effective for portions of the Hindi bail dataset.
 
----
-
-## Acknowledgements
-
-This project is an adapted and rebranded implementation based on the open-source [Legal-RAG repository](https://github.com/spearb0lt/Legal-RAG), originally developed by Shubhro Dev for the ILTN Vibeathon.
-
-The current version extends the project with its own JurisIQ branding and deployment configuration. Refer to the upstream repository for original project history and licensing information.
 
 ---
 

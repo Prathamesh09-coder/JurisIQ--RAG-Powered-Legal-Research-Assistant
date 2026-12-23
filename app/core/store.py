@@ -29,7 +29,7 @@ from scipy import sparse
 
 from . import config
 
-log = logging.getLogger("lexora_ai.store")
+log = logging.getLogger("jurisiq.store")
 
 _TOKEN_RE = re.compile(r"[A-Za-z0-9]+")
 
